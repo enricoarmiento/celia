@@ -1,0 +1,26 @@
+{
+  "name": "retell-medical-screening",
+  "version": "1.0.0",
+  "description": "Voice AI per Screening Medico Pre-Visita con Retell AI",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "setup": "node setup_agent.js",
+    "setup-flow": "node setup_agent_flow.js",
+    "setup-calendar": "node setup_google_calendar.js",
+    "test-call": "node test_call.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0",
+    "googleapis": "^171.4.0",
+    "retell-client-js-sdk": "^2.0.7",
+    "retell-sdk": "^4.0.0",
+    "uuid": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

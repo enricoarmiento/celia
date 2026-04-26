@@ -1,0 +1,40 @@
+# ══════════════════════════════════════════════════════════
+# Dipendenze
+# ══════════════════════════════════════════════════════════
+node_modules/
+
+# ══════════════════════════════════════════════════════════
+# 🔑 API Keys & Credenziali — MAI committare!
+# ══════════════════════════════════════════════════════════
+
+# File .env (contiene RETELL_API_KEY + GEMINI_API_KEY)
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Google Calendar OAuth2 (client_id, client_secret, tokens)
+google_credentials.json
+google_tokens.json
+
+# ══════════════════════════════════════════════════════════
+# File generati contenenti ID agenti Retell
+# ══════════════════════════════════════════════════════════
+deployment_info.json
+deployment_info_flow.json
+
+# ══════════════════════════════════════════════════════════
+# Dati sensibili dei pazienti (trascrizioni + report)
+# ══════════════════════════════════════════════════════════
+call_reports/
+
+# ══════════════════════════════════════════════════════════
+# OS & Editor
+# ══════════════════════════════════════════════════════════
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

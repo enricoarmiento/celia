@@ -1,0 +1,26 @@
+{
+  "name": "Celia — Assistente Vocale Pre-Visita",
+  "short_name": "Celia",
+  "description": "Celia può parlare con i tuoi pazienti prima di te, preparando le visite. Conferma appuntamenti, raccoglie anamnesi e genera report medici.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a1628",
+  "theme_color": "#1e6fd9",
+  "orientation": "portrait-primary",
+  "lang": "it",
+  "categories": ["medical", "health", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

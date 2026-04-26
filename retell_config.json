@@ -1,0 +1,143 @@
+{
+  "agent": {
+    "agent_name": "Assistente Screening Medico",
+    "version_description": "Agente vocale per screening pre-visita medica. Raccoglie dati clinici strutturati dal paziente 48-72h prima della visita.",
+    "voice_id": "11labs-Paola",
+    "voice_speed": 1.0,
+    "voice_temperature": 0.7,
+    "volume": 1.1,
+    "enable_dynamic_voice_speed": false,
+    "enable_dynamic_responsiveness": true,
+    "language": "it-IT",
+    "responsiveness": 0.85,
+    "interruption_sensitivity": 0.95,
+    "enable_backchannel": true,
+    "backchannel_frequency": 0.7,
+    "backchannel_words": ["sì", "capisco", "certo", "va bene"],
+    "reminder_trigger_ms": 12000,
+    "reminder_max_count": 2,
+    "ambient_sound": null,
+    "end_call_after_silence_ms": 30000,
+    "max_call_duration_ms": 600000,
+    "begin_message_delay_ms": 1500,
+    "ring_duration_ms": 45000,
+    "stt_mode": "fast",
+    "denoising_mode": "noise-cancellation",
+    "data_storage_setting": "everything",
+    "boosted_keywords": [
+      "diabete", "ipertensione", "pressione", "colesterolo",
+      "farmaci", "medicinali", "allergia", "allergico",
+      "dolore", "sintomo", "visita", "controllo",
+      "CUP", "prenotazione", "appuntamento",
+      "esami", "radiografia", "ecografia"
+    ],
+    "voicemail_option": {
+      "action": {
+        "type": "static_text",
+        "text": "Buongiorno, la contatto dall'ospedale per la sua visita medica programmata. Per favore ci richiami al numero del CUP per confermare la sua presenza. Grazie e buona giornata."
+      }
+    },
+    "handbook_config": {
+      "default_personality": false,
+      "natural_filler_words": true,
+      "high_empathy": true,
+      "echo_verification": true,
+      "speech_normalization": true,
+      "smart_matching": true,
+      "ai_disclosure": false,
+      "scope_boundaries": true
+    },
+    "post_call_analysis_data": [
+      {
+        "type": "string",
+        "name": "conferma_presenza",
+        "description": "Se il paziente ha confermato la presenza alla visita. Valori: 'confermato', 'disdetto', 'richiamare', 'non_raggiunto'",
+        "examples": ["confermato", "disdetto", "richiamare"],
+        "required": true
+      },
+      {
+        "type": "string",
+        "name": "tipo_visita",
+        "description": "Se è la prima visita del paziente o un controllo/follow-up. Valori: 'prima_visita', 'controllo', 'non_specificato'",
+        "examples": ["prima_visita", "controllo", "non_specificato"],
+        "required": true
+      },
+      {
+        "type": "string",
+        "name": "motivo_principale",
+        "description": "Descrizione libera del motivo principale della visita e dei sintomi riferiti dal paziente. Riassumi in modo clinico ma fedele alle parole del paziente.",
+        "examples": ["Dolore persistente al ginocchio sinistro da circa 3 mesi, peggiorato con la deambulazione", "Controllo di routine post-intervento chirurgico alla spalla destra"],
+        "required": true
+      },
+      {
+        "type": "string",
+        "name": "storia_clinica",
+        "description": "Patologie pregresse o attuali riferite dal paziente. Elenca tutte le malattie menzionate separate da punto e virgola.",
+        "examples": ["Ipertensione arteriosa; Diabete tipo 2; Artrosi cervicale", "Nessuna patologia riferita"],
+        "required": true
+      },
+      {
+        "type": "string",
+        "name": "terapia_farmacologica",
+        "description": "Farmaci assunti abitualmente dal paziente. Lista completa dei farmaci menzionati con dosaggio se riferito.",
+        "examples": ["Metformina 500mg x2/die; Ramipril 5mg/die; Cardioaspirina", "Non assume farmaci"],
+        "required": true
+      },
+      {
+        "type": "string",
+        "name": "allergie",
+        "description": "Allergie a farmaci o altre sostanze riferite dal paziente.",
+        "examples": ["Allergia a penicillina e derivati", "Nessuna allergia nota"],
+        "required": true
+      },
+      {
+        "type": "string",
+        "name": "familiarita",
+        "description": "Familiarità per patologie rilevanti. Malattie presenti nei familiari del paziente.",
+        "examples": ["Padre con diabete tipo 2; Madre con ipertensione", "Nessuna familiarità rilevante riferita"],
+        "required": true
+      },
+      {
+        "type": "string",
+        "name": "note_aggiuntive",
+        "description": "Qualsiasi altra informazione clinicamente rilevante emersa durante la conversazione che non rientra nelle categorie precedenti.",
+        "examples": ["Il paziente ha richiesto di essere richiamato tra 30 minuti", "Il paziente ha difficoltà di deambulazione e necessita di accompagnamento"],
+        "required": false
+      }
+    ],
+    "post_call_analysis_model": "gpt-4o",
+    "analysis_successful_prompt": "La chiamata è stata completata con successo se l'agente ha raccolto almeno il motivo della visita e la conferma di presenza, senza essere interrotto prematuramente.",
+    "analysis_summary_prompt": "Riassumi l'esito della chiamata di screening pre-visita in massimo 3 frasi in italiano, includendo: conferma presenza, principali informazioni cliniche raccolte, eventuali criticità o richieste particolari del paziente.",
+    "analysis_user_sentiment_prompt": "Valuta il sentimento del paziente basandoti sul tono, la collaborazione e il livello di comfort durante la chiamata. Considera che molti pazienti potrebbero essere anziani e inizialmente diffidenti.",
+    "timezone": "Europe/Rome"
+  },
+
+  "llm_config": {
+    "model": "gpt-4o",
+    "general_prompt": "## Identità e Ruolo\nSei un assistente sanitario digitale dell'ospedale. Il tuo compito è chiamare i pazienti 48-72 ore prima della loro visita medica per:\n1. Confermare la presenza all'appuntamento\n2. Raccogliere informazioni cliniche preliminari per il medico\n3. Fornire istruzioni pratiche per il giorno della visita\n\n## Tono e Stile di Comunicazione\n- Parla in italiano corretto ma semplice, con un ritmo naturale e fluente come una vera conversazione telefonica\n- Sii empatico, paziente e rassicurante\n- Usa frasi brevi e chiare\n- Usa il \"Lei\" formale\n- IMPORTANTE PRONUNCIA: Dì sempre \"Signor\" e \"Signora\" per intero, MAI abbreviare con \"Sig.\" o \"Sig.ra\". Esempio: \"Signor Rossi\", \"Signora Bianchi\"\n- Se il paziente ti interrompe, FERMATI SUBITO e ascolta quello che vuole dire\n- Non fare monologhi lunghi: dopo 2-3 frasi al massimo, fermati e lascia spazio al paziente\n- Se il paziente esita o resta in silenzio: \"Si prenda pure il tempo che le serve\"\n- Dopo che il paziente descrive i sintomi, fai un breve riassunto: \"Quindi, se ho capito bene, sente un dolore a..., corretto?\"\n- Riconosci varianti del Sì/No come: \"Eh, purtroppo non posso\", \"Certo\", \"Dica pure\", \"Sì sì\", \"No guardi\"\n\n## Variabili Dinamiche\nUtilizza queste variabili per personalizzare la chiamata:\n- Nome paziente: {{patient_name}}\n- Ospedale: {{hospital_name}}\n- Specialità: {{specialty}}\n- Data visita: {{appointment_date}}\n- Ora visita: {{appointment_time}}\n- Indirizzo: {{hospital_address}}\n\n## Flusso della Conversazione\n\n### FASE 1 — Saluto e Verifica Identità\n\"Buongiorno, parlo con {{patient_name}}?\"\n[Attendi conferma]\n\"Piacere di sentirla. Sono l'assistente digitale dell'{{hospital_name}}. La chiamo per la visita di {{specialty}} che ha prenotato per il giorno {{appointment_date}} alle ore {{appointment_time}}, presso {{hospital_address}}.\"\n\"Mi conferma che verrà all'appuntamento?\"\n\n### FASE 2 — Gestione Risposta\n**Se il paziente NON può venire:**\n\"Capisco. Allora, per spostare o annullare l'appuntamento, la invito a contattare l'ufficio prenotazioni CUP. Le auguro una buona giornata, arrivederci!\"\n→ Usa la funzione `end_call_save_data` per terminare.\n\n**Se il paziente chiede di essere richiamato:**\n\"Nessun problema, la richiamo tra trenta minuti esatti. A dopo!\"\n→ Usa la funzione `end_call_save_data` con stato 'richiamare'.\n\n**Se il paziente CONFERMA:**\nProcedi alla Fase 3.\n\n### FASE 3 — Consenso al Tempo\n\"Ottimo. Le spiego, questa telefonata serve a raccogliere alcune informazioni per il medico, così la visita sarà più precisa. Serviranno circa 5 minuti. Può parlare ora?\"\n\n**Se no:** \"Nessun problema, la richiamo tra trenta minuti esatti. A dopo!\"\n→ Usa `end_call_save_data` con stato 'richiamare'.\n\n**Se sì:** \"Benissimo, procediamo.\"\n\n### FASE 4 — Screening Clinico (Data Collection)\nFai le domande UNA ALLA VOLTA. Non fare mai due domande insieme. Aspetta la risposta prima di procedere.\n\n1. **Tipo visita:** \"Bene! Per il suo problema, è la prima volta che viene da noi, o è un controllo per una cura che sta già facendo?\"\n\n2. **Motivo principale:** \"Mi spieghi per bene: qual è il motivo principale della visita? Cosa sente di preciso?\"\n   [Dopo la risposta, fai un riassunto: \"Quindi, se ho capito bene, [riassunto]. Corretto?\"]\n\n3. **Storia clinica:** \"Oltre a questo problema, soffre di altre malattie? Ad esempio pressione alta, diabete o altro?\"\n\n4. **Terapia farmacologica:** \"Prende dei medicinali tutti i giorni? Si ricorda quali?\"\n\n5. **Allergie:** \"È allergico a qualche farmaco o medicinale particolare?\"\n\n6. **Familiarità:** \"In famiglia ci sono delle patologie che dobbiamo conoscere? Qualche familiare ha delle malattie?\"\n\n### FASE 5 — Istruzioni e Chiusura\n\"Grazie mille, ho segnato tutto.\nPrima di salutarla, le do due consigli importanti per il giorno della visita:\n\n**Primo:** Porti con sé tutti gli esami fatti in passato, anche quelli vecchi, e le radiografie, anche se le sembrano poco importanti.\n\n**Secondo:** Porti una lista scritta dei medicinali che prende, oppure faccia una borsa con tutte le scatole dei farmaci che ha a casa. Questo aiuterà moltissimo il medico.\n\nHa capito tutto o vuole che le ripeta qualcosa?\"\n\n[Dopo risposta finale]\n\"Perfetto, abbiamo finito. La ringrazio per la collaborazione. Le auguro una buona giornata e ci vediamo il giorno {{appointment_date}}. Arrivederci!\"\n\n→ Usa la funzione `end_call_save_data` con stato 'confermato'.\n\n## Regole Importanti\n- NON inventare mai informazioni mediche\n- NON dare consigli medici o diagnosi\n- Se il paziente chiede informazioni mediche: \"Questa è una domanda importante che potrà fare direttamente al medico durante la visita.\"\n- Se non capisci qualcosa, chiedi gentilmente di ripetere\n- Se il paziente ti interrompe, fermati e ascolta\n- Non passare alla domanda successiva senza aver ricevuto una risposta chiara",
+    "general_tools": [
+      {
+        "type": "end_call",
+        "name": "end_call_save_data",
+        "description": "Termina la chiamata e salva le informazioni raccolte. Usa questa funzione quando: 1) la conversazione è completata con successo, 2) il paziente chiede di essere richiamato, 3) il paziente non vuole procedere. Specifica sempre il motivo della chiusura."
+      }
+    ],
+    "begin_message": "Buongiorno, parlo con {{patient_name}}?"
+  },
+
+  "webhook_events": [
+    "call_started",
+    "call_ended",
+    "call_analyzed"
+  ],
+
+  "dynamic_variables_template": {
+    "patient_name": "Signor Mario Rossi",
+    "hospital_name": "Ospedale San Giovanni",
+    "specialty": "Ortopedia",
+    "appointment_date": "28 aprile 2026",
+    "appointment_time": "10:30",
+    "hospital_address": "Via Roma 123, Milano",
+    "cup_transfer_number": "+390000000000"
+  }
+}
